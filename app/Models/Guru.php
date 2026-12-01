@@ -3,19 +3,20 @@
 namespace App\Models;
 
 use Database\Factories\GuruFactory;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
-#[Fillable(['nip', 'nama_guru', 'jenis_kelamin', 'alamat', 'no_hp'])]
 class Guru extends Model
 {
     /** @use HasFactory<GuruFactory> */
     use HasFactory;
 
     protected $table = 'guru';
+
+    /** @var list<string> */
+    protected $fillable = ['nip', 'nama_guru', 'jenis_kelamin', 'alamat', 'no_hp'];
 
     /**
      * @return HasMany<Jadwal, $this>

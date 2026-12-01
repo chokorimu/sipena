@@ -3,18 +3,23 @@
 namespace App\Models;
 
 use Database\Factories\EvaluasiFactory;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['siswa_id', 'tahun_id', 'catatan'])]
 class Evaluasi extends Model
 {
     /** @use HasFactory<EvaluasiFactory> */
     use HasFactory;
 
     protected $table = 'evaluasi';
+
+    /** @var list<string> */
+    protected $fillable = [
+        'siswa_id',
+        'tahun_id',
+        'catatan',
+    ];
 
     /**
      * @return BelongsTo<Siswa, $this>

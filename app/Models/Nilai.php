@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use Database\Factories\NilaiFactory;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -21,6 +20,7 @@ class Nilai extends Model
 
     protected $table = 'nilai';
 
+    /** @var list<string> */
     protected $fillable = [
         'siswa_id',
         'mapel_id',
@@ -30,7 +30,7 @@ class Nilai extends Model
         'nilai_akhir',
         'status_kelulusan',
     ];
-    
+
     /**
      * @return array<string, string>
      */

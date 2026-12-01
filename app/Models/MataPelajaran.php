@@ -3,18 +3,19 @@
 namespace App\Models;
 
 use Database\Factories\MataPelajaranFactory;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['nama_mapel'])]
 class MataPelajaran extends Model
 {
     /** @use HasFactory<MataPelajaranFactory> */
     use HasFactory;
 
     protected $table = 'mata_pelajaran';
+
+    /** @var list<string> */
+    protected $fillable = ['nama_mapel'];
 
     /**
      * @return HasMany<Jadwal, $this>

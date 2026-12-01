@@ -3,18 +3,19 @@
 namespace App\Models;
 
 use Database\Factories\JadwalFactory;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['kelas_id', 'mapel_id', 'guru_id', 'hari', 'jam_mulai', 'jam_selesai'])]
 class Jadwal extends Model
 {
     /** @use HasFactory<JadwalFactory> */
     use HasFactory;
 
     protected $table = 'jadwal';
+
+    /** @var list<string> */
+    protected $fillable = ['kelas_id', 'mapel_id', 'guru_id', 'hari', 'jam_mulai', 'jam_selesai'];
 
     /**
      * @return BelongsTo<Kelas, $this>
