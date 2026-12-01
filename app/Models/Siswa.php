@@ -3,19 +3,20 @@
 namespace App\Models;
 
 use Database\Factories\SiswaFactory;
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['nisn', 'nama', 'jenis_kelamin', 'tanggal_lahir', 'alamat'])]
 class Siswa extends Model
 {
     /** @use HasFactory<SiswaFactory> */
     use HasFactory;
 
     protected $table = 'siswa';
+
+    /** @var list<string> */
+    protected $fillable = ['nisn', 'nama', 'jenis_kelamin', 'tanggal_lahir', 'alamat'];
 
     /**
      * @return array<string, string>

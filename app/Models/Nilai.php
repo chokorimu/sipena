@@ -9,7 +9,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Collection;
 
-#[Fillable(['siswa_id', 'mapel_id', 'tahun_id', 'formatif', 'sumatif', 'nilai_akhir', 'status_kelulusan'])]
 class Nilai extends Model
 {
     /** @use HasFactory<NilaiFactory> */
@@ -22,6 +21,16 @@ class Nilai extends Model
 
     protected $table = 'nilai';
 
+    protected $fillable = [
+        'siswa_id',
+        'mapel_id',
+        'tahun_id',
+        'formatif',
+        'sumatif',
+        'nilai_akhir',
+        'status_kelulusan',
+    ];
+    
     /**
      * @return array<string, string>
      */
